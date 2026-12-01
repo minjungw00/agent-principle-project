@@ -32,6 +32,7 @@
 
 ### 사고와 학습
 
+- [`teach`](teach/SKILL.md): 교수 및 개념 설명
 - [`socratic-dialogue`](socratic-dialogue/SKILL.md): 소크라테스 문답
 - [`grill-me`](grill-me/SKILL.md): Grill Me
 - [`havruta`](havruta/SKILL.md): 하브루타
