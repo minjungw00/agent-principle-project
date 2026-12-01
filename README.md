@@ -20,6 +20,35 @@ AI를 이용한 작업·탐구·학습에서 참고할 개인적인 원칙과 �
 
 이 문서는 개인의 활용 기준이지 모든 사용자에게 적용되는 표준을 주장하지 않는다.
 
+## Codex 플러그인
+
+[Agent Principles](plugin.json)는 이 저장소의 모든 [스킬](skills/)을 함께 설치할 수 있는 Skills-only 플러그인이다. [Agent Plugins 명세](https://agent-plugins.org/)의 루트 매니페스트를 사용하며, 스킬의 원본은 기존 `skills/`에 유지한다. 별도의 MCP 서버, 훅, 설치 스크립트는 포함하지 않는다.
+
+### 설치
+
+플러그인 및 Marketplace를 지원하는 Codex CLI에서 다음 명령으로 [Marketplace](.agents/plugins/marketplace.json)를 등록한다.
+
+```sh
+codex plugin marketplace add minjungw00/agent-principle-project --ref main
+codex plugin marketplace list
+```
+
+등록은 플러그인 설치와 구별된다. ChatGPT 데스크톱 앱을 재시작한 뒤 Codex의 Plugins Directory에서 `Agent Principles` Marketplace를 선택하고 `agent-principles`를 설치한다. 새 세션에서 필요한 스킬을 직접 요청하거나 에이전트가 상황에 따라 선택하도록 한다. 실제 탐색 및 설치 기능은 클라이언트와 버전에 따라 달라질 수 있다.
+
+[스킬 활용형 AGENTS 프로필](profiles/AGENTS.with-skills.md)은 선택적으로 사용할 수 있다. 플러그인 설치만으로 상시 지침에 적용되지는 않는다. 기존 지침이 있다면 덮어쓰지 말고 필요한 내용을 통합한다. [프로필 사용 및 설계 기준](profiles/README.md)을 참고한다.
+
+### 업데이트 및 관리
+
+```sh
+codex plugin marketplace upgrade agent-principles-marketplace
+```
+
+Marketplace를 갱신한 뒤 Plugins Directory에서 설치된 플러그인의 업데이트 상태를 확인한다. 필요한 경우 설치본을 갱신하고 새 세션에서 사용한다. GitHub의 변경이 캐시된 설치본에 즉시 반영된다고 가정하지 않는다.
+
+현재 배포 원본은 `main` 브랜치이며 고정된 릴리스를 보장하지 않는다. 스킬이나 플러그인 구성의 의미 있는 배포 변경 시 `plugin.json`의 버전을 갱신한다. 필요해지면 태그나 특정 커밋으로 배포 원본을 고정할 수 있다.
+
+플러그인 구조와 클라이언트별 사용 방법은 [OpenAI 공식 패키징 문서](https://developers.openai.com/plugins/build/plugins)를 참고한다. GitHub Marketplace를 통한 제공은 OpenAI 공식 Plugins Directory에 제출하거나 등록하는 것과는 별개다.
+
 ## 라이선스
 
 이 저장소의 문서와 지침은 [MIT 라이선스](LICENSE)에 따라 제공한다.

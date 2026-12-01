@@ -1,0 +1,21 @@
+{
+  "name": "agent-principles-marketplace",
+  "interface": {
+    "displayName": "Agent Principles"
+  },
+  "plugins": [
+    {
+      "name": "agent-principles",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/minjungw00/agent-principle-project.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
