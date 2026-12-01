@@ -2,7 +2,7 @@
 
 `skills/`는 [방법론](../METHODS.md)을 실제 작업과 대화에 활용하기 위한 선택적인 수행 지침 모음이다. 각 스킬은 [Agent Skills 명세](https://agentskills.io/specification)에 따른 독립적인 디렉터리와 `SKILL.md`로 구성한다. 메타데이터는 기능과 적용 상황을 알려주고, 상세 지침은 필요한 시점에 활용한다. 설치와 로드 방식은 환경에 따라 달라진다.
 
-이 저장소는 동일한 스킬 원본을 [Agent Principles 플러그인](../plugin.json)으로도 제공한다. 설치와 업데이트 방법은 [저장소 README의 Codex 플러그인 안내](../README.md#codex-플러그인)를 참고한다. 개별 스킬은 플러그인 없이도 사용할 수 있으며, 플러그인 배포를 위해 별도의 복제본을 관리하지 않는다.
+동일한 스킬 원본을 [Agent Plugins](../plugin.json), [Claude Code 플러그인](../.claude-plugin/plugin.json), [Gemini CLI Extension](../gemini-extension.json)으로 제공하며, OpenCode 등 Agent Skills 호환 환경에서는 개별 스킬을 직접 사용할 수 있다. 설치와 업데이트 방법은 [저장소 README의 설치 및 배포 안내](../README.md#설치-및-배포)를 참고한다. 플랫폼별 매니페스트만 관리하며 배포를 위해 스킬 원본을 복제하지 않는다.
 
 ## 설계 기준
 

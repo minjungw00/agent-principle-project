@@ -1,0 +1,10 @@
+{
+  "name": "agent-principles",
+  "version": "0.1.0",
+  "description": "Reusable skills for human-AI collaboration, software development, learning, critical thinking, and decision-making.",
+  "author": {
+    "name": "minjungw00"
+  },
+  "repository": "https://github.com/minjungw00/agent-principle-project",
+  "license": "MIT"
+}

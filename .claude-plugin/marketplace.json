@@ -1,0 +1,14 @@
+{
+  "name": "agent-principles-marketplace",
+  "owner": {
+    "name": "minjungw00"
+  },
+  "description": "Reusable skills for human-AI collaboration, software development, learning, critical thinking, and decision-making.",
+  "plugins": [
+    {
+      "name": "agent-principles",
+      "source": "./",
+      "description": "Reusable skills for human-AI collaboration, software development, learning, critical thinking, and decision-making."
+    }
+  ]
+}

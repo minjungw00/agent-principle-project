@@ -20,11 +20,15 @@ AI를 이용한 작업·탐구·학습에서 참고할 개인적인 원칙과 �
 
 이 문서는 개인의 활용 기준이지 모든 사용자에게 적용되는 표준을 주장하지 않는다.
 
-## Codex 플러그인
+## 설치 및 배포
+
+동일한 `skills/` 원본을 여러 에이전트 환경에서 사용한다. Codex와 Claude Code에는 플러그인, Gemini CLI에는 Extension으로 제공하고, OpenCode 등 Agent Skills 호환 환경에서는 직접 불러올 수 있다. 배포 형식은 환경별로 다르며 실제 호출과 실행 능력은 사용하는 모델과 호스트에 따른다.
+
+### Codex 플러그인
 
 [Agent Principles](plugin.json)는 이 저장소의 모든 [스킬](skills/)을 함께 설치할 수 있는 Skills-only 플러그인이다. [Agent Plugins 명세](https://agent-plugins.org/)의 루트 매니페스트를 사용하며, 스킬의 원본은 기존 `skills/`에 유지한다. 별도의 MCP 서버, 훅, 설치 스크립트는 포함하지 않는다.
 
-### 설치
+#### 설치
 
 플러그인 및 Marketplace를 지원하는 Codex CLI에서 다음 명령으로 [Marketplace](.agents/plugins/marketplace.json)를 등록한다.
 
@@ -37,7 +41,7 @@ codex plugin marketplace list
 
 [스킬 활용형 AGENTS 프로필](profiles/AGENTS.with-skills.md)은 선택적으로 사용할 수 있다. 플러그인 설치만으로 상시 지침에 적용되지는 않는다. 기존 지침이 있다면 덮어쓰지 말고 필요한 내용을 통합한다. [프로필 사용 및 설계 기준](profiles/README.md)을 참고한다.
 
-### 업데이트 및 관리
+#### 업데이트
 
 ```sh
 codex plugin marketplace upgrade agent-principles-marketplace
@@ -45,9 +49,62 @@ codex plugin marketplace upgrade agent-principles-marketplace
 
 Marketplace를 갱신한 뒤 Plugins Directory에서 설치된 플러그인의 업데이트 상태를 확인한다. 필요한 경우 설치본을 갱신하고 새 세션에서 사용한다. GitHub의 변경이 캐시된 설치본에 즉시 반영된다고 가정하지 않는다.
 
-현재 배포 원본은 `main` 브랜치이며 고정된 릴리스를 보장하지 않는다. 스킬이나 플러그인 구성의 의미 있는 배포 변경 시 `plugin.json`의 버전을 갱신한다. 필요해지면 태그나 특정 커밋으로 배포 원본을 고정할 수 있다.
-
 플러그인 구조와 클라이언트별 사용 방법은 [OpenAI 공식 패키징 문서](https://developers.openai.com/plugins/build/plugins)를 참고한다. GitHub Marketplace를 통한 제공은 OpenAI 공식 Plugins Directory에 제출하거나 등록하는 것과는 별개다.
+
+### Claude Code 플러그인
+
+[플러그인 매니페스트](.claude-plugin/plugin.json)와 [Marketplace](.claude-plugin/marketplace.json)는 저장소 루트의 공통 스킬을 사용한다. 터미널에서 다음 명령을 실행한다.
+
+```sh
+claude plugin marketplace add minjungw00/agent-principle-project
+claude plugin install agent-principles@agent-principles-marketplace
+```
+
+새 세션에서 필요한 스킬을 요청하거나 `/agent-principles:grill-me`, `/agent-principles:teach` 등으로 호출할 수 있다. Marketplace와 설치본 갱신은 다음 명령을 사용한다.
+
+```sh
+claude plugin marketplace update agent-principles-marketplace
+claude plugin update agent-principles@agent-principles-marketplace
+```
+
+자세한 내용은 [Claude Code 플러그인 문서](https://code.claude.com/docs/en/plugins/create) 및 [플러그인 명령 참조](https://code.claude.com/docs/en/plugins/cli-reference)를 참고한다.
+
+### Gemini CLI Extension
+
+[Extension 매니페스트](gemini-extension.json)는 공통 `skills/`를 사용한다. Git과 Extension을 지원하는 Gemini CLI가 필요하다.
+
+```sh
+gemini extensions install https://github.com/minjungw00/agent-principle-project --ref main
+gemini extensions list
+```
+
+CLI를 다시 시작한 뒤 `/skills list`로 스킬을 확인한다. 활성화 시 환경에 따라 동의가 필요할 수 있다. 업데이트는 터미널에서 다음 명령으로 수행하고 CLI를 다시 시작한다.
+
+```sh
+gemini extensions update agent-principles
+```
+
+자세한 내용은 [Gemini CLI Extension 참조](https://geminicli.com/docs/extensions/reference/) 및 [Agent Skills 문서](https://geminicli.com/docs/cli/skills/)를 참고한다.
+
+### OpenCode 및 로컬 LLM
+
+Ollama, LM Studio, vLLM 등은 모델 실행 환경이며, 스킬의 탐색·선택·로드와 작업 수행은 이를 지원하는 에이전트 호스트가 담당한다. OpenCode와 같은 호스트를 로컬 모델에 연결하고 공통 스킬을 사용할 수 있다. 모델과 호스트의 도구 호출·컨텍스트 처리 능력에 따라 활용 가능성이 달라진다.
+
+OpenCode에서 공통 원본을 직접 사용하려면 저장소를 로컬에 내려받는다.
+
+```sh
+git clone https://github.com/minjungw00/agent-principle-project.git
+```
+
+각 스킬 디렉터리(`<name>/SKILL.md`)를 사용자 전역 `~/.config/opencode/skills/` 또는 작업 프로젝트의 `.opencode/skills/`에 복사하거나 연결한다. 기존 스킬의 이름이 겹치는 경우 임의로 덮어쓰지 않는다. 복사본은 원본 변경 시 별도로 갱신해야 한다.
+
+관리 문서인 `skills/README.md`는 스킬로 복사하지 않는다. 별도의 로컬 LLM 전용 플러그인이나 실행 코드는 제공하지 않는다. 자세한 내용은 [OpenCode Skills](https://opencode.ai/docs/skills/)와 [모델 설정](https://opencode.ai/docs/models/)을 참고한다.
+
+### 공통 프로필 및 버전 관리
+
+플러그인이나 Extension 설치만으로 프로필이 상시 적용되지는 않는다. 환경에 적합한 지침 파일로 [프로필](profiles/)을 선택적으로 적용한다. 기존 지침을 임의로 덮어쓰지 않는다.
+
+현재 배포 원본은 `main` 브랜치이며 고정된 릴리스를 보장하지 않는다. 공통 스킬의 의미 있는 배포 변경 시 [Agent Plugins](plugin.json), [Claude Code](.claude-plugin/plugin.json), [Gemini CLI](gemini-extension.json) 매니페스트의 버전을 함께 갱신한다. 필요해지면 태그나 특정 커밋으로 배포 원본을 고정한다. 각 환경의 설치본은 해당 업데이트 절차에 따라 갱신한다. 플랫폼별 공식 디렉터리나 갤러리 등록은 별도 절차다.
 
 ## 라이선스
 
