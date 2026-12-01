@@ -100,11 +100,42 @@ git clone https://github.com/minjungw00/agent-principle-project.git
 
 관리 문서인 `skills/README.md`는 스킬로 복사하지 않는다. 별도의 로컬 LLM 전용 플러그인이나 실행 코드는 제공하지 않는다. 자세한 내용은 [OpenCode Skills](https://opencode.ai/docs/skills/)와 [모델 설정](https://opencode.ai/docs/models/)을 참고한다.
 
+### ChatGPT 개인 플러그인 및 ZIP 패키지
+
+[GitHub Releases](https://github.com/minjungw00/agent-principle-project/releases)에서 버전별 `agent-principles-vX.Y.Z.zip`과 `SHA256SUMS`를 내려받을 수 있다. ZIP 루트에는 범용 `plugin.json`, `LICENSE`, 개별 스킬 디렉터리 전체가 포함된다. 원칙·방법론 문서, 프로필, 다른 플랫폼의 매니페스트와 개발 도구는 포함하지 않는다.
+
+ZIP 업로드 기능을 제공하는 계정이나 워크스페이스에서는 해당 플러그인 설치·업데이트 기능으로 패키지를 사용한다. 개인 계정의 Plugin Creator를 이용할 때에는 이 패키지 또는 같은 버전의 스킬 원본을 입력 자료로 사용할 수 있다. 실제 업로드와 갱신 지원 여부는 계정 및 환경의 권한에 따른다. GitHub Release 게시만으로 ChatGPT 계정에 설치되거나 자동으로 갱신되지는 않는다.
+
+`sha256sum --check SHA256SUMS`(Linux 등)로 다운로드한 ZIP의 체크섬을 확인할 수 있다. 공식 Plugins Directory 제출에는 별도의 요건과 검토 절차가 적용된다.
+
 ### 공통 프로필 및 버전 관리
 
 플러그인이나 Extension 설치만으로 프로필이 상시 적용되지는 않는다. 환경에 적합한 지침 파일로 [프로필](profiles/)을 선택적으로 적용한다. 기존 지침을 임의로 덮어쓰지 않는다.
 
 현재 배포 원본은 `main` 브랜치이며 고정된 릴리스를 보장하지 않는다. 공통 스킬의 의미 있는 배포 변경 시 [Agent Plugins](plugin.json), [Claude Code](.claude-plugin/plugin.json), [Gemini CLI](gemini-extension.json) 매니페스트의 버전을 함께 갱신한다. 필요해지면 태그나 특정 커밋으로 배포 원본을 고정한다. 각 환경의 설치본은 해당 업데이트 절차에 따라 갱신한다. 플랫폼별 공식 디렉터리나 갤러리 등록은 별도 절차다.
+
+### 검증 및 릴리스
+
+[CI](.github/workflows/ci.yml)는 `main` 푸시와 PR에서 정적 검증 및 패키지 생성을 확인한다. [릴리스 워크플로](.github/workflows/release.yml)는 버전 태그의 푸시, `main`에서의 명시적인 수동 실행 또는 첫 줄이 `release: vX.Y.Z`인 릴리스 커밋에서만 배포한다. 일반 커밋으로 자동 릴리스하지 않는다.
+
+로컬에서 동일한 검사를 수행하려면 Python 3.12 환경에서 다음을 실행한다.
+
+```sh
+python -m pip install -r scripts/requirements.txt
+python scripts/validate.py
+python scripts/package.py
+```
+
+생성된 `dist/`는 커밋하지 않는다. 검증은 매니페스트 및 스킬 메타데이터, 로컬 링크, 방법론 대응, 라이선스, 버전, ZIP 구성과 체크섬을 대상으로 하며 실제 모델 행동이나 설치 호환성을 보장하지 않는다.
+
+릴리스 시 세 매니페스트의 버전을 일치시키고 CI 검증 결과를 확인한다. 예를 들어 버전이 `0.1.1`이라면 해당 커밋에 `v0.1.1` 태그를 생성해 푸시한다.
+
+```sh
+git tag v0.1.1
+git push origin v0.1.1
+```
+
+또는 GitHub Actions의 Release 워크플로를 `main`에서 해당 태그를 입력하여 실행한다. 태그가 없으면 검증한 커밋에 새 태그를 만들며, 기존 태그나 릴리스를 덮어쓰지 않는다. 릴리스는 태그와 매니페스트 버전을 확인한 후 ZIP과 체크섬을 GitHub Release에 게시한다.
 
 ## 라이선스
 
