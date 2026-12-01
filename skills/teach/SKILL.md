@@ -1,6 +1,6 @@
 ---
 name: teach
-description: "Teach unfamiliar knowledge, concepts, or skills through structured explanations adapted to the learner's goals and prior knowledge. Use when the user wants to learn or when missing foundational understanding materially limits progress; simple information requests may need only a direct answer."
+description: "Build understanding of unfamiliar knowledge, concepts, or skills through structured explanations adapted to the learner's goals and prior knowledge. Use when systematic instruction or missing foundational knowledge requires more than a brief explanation."
 ---
 
 # Teach

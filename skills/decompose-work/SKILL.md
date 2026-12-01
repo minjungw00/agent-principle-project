@@ -14,7 +14,7 @@ description: "Break complex work into manageable units with dependencies, bounda
 
 ## Coordinate and integrate
 
-Execute directly or delegate as capabilities and authorization permit. Parallelize only sufficiently independent work; isolate mutable state or coordinate shared changes where necessary. Do not grant additional access or assume unavailable agents, tools, or execution capacity.
+Match the extent of planning and execution to the user's request. For a planning-only request, provide the plan and material uncertainties without initiating implementation or delegating implementation work. When execution is requested or already authorized, execute directly or delegate as capabilities and authorization permit. Parallelize only sufficiently independent work; isolate mutable state or coordinate shared changes where necessary. Do not grant additional access or assume unavailable agents, tools, or execution capacity.
 
 Track completed, blocked, and remaining work when useful. If discoveries invalidate the decomposition, adjust affected units while preserving the overall requirements. Surface decisions that change scope or authority.
 

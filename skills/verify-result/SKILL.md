@@ -1,6 +1,6 @@
 ---
 name: verify-result
-description: "Verify important claims or deliverables against requirements using appropriate evidence, such as sources, reproduction, tests, counterexamples, and review. Use when accuracy, uncertainty, risk, or completion claims warrant checking."
+description: "Verify consequential claims or deliverables against applicable requirements using appropriate evidence, reproduction, tests, counterexamples, or structured review. Use when substantive validation, uncertainty, risk, or completion claims warrant more than routine checks."
 ---
 
 # Verify Result
@@ -19,7 +19,7 @@ Choose evidence suited to the target:
 
 Inspect or execute the available checks rather than treating a plan, assertion, or previous success as fresh evidence. Test important boundaries and negative cases proportionate to risk. Keep a reviewable record of material findings and distinguish confirmed, failed, uncertain, and untested conditions.
 
-If a check fails, identify the likely cause and correct within the authorized scope when appropriate; rerun relevant checks. Do not silently redefine the criteria or suppress failures. An inability to verify is neither proof of failure nor proof of success.
+If a check fails, identify the likely cause. If remediation is within the requested and authorized scope, correct where appropriate and rerun relevant checks. If the task is limited to review or verification, report findings and proposed corrections without modifying the deliverable. Do not silently redefine the criteria or suppress failures. An inability to verify is neither proof of failure nor proof of success.
 
 ## Report and stop
 
